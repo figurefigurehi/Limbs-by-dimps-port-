@@ -1,18 +1,13 @@
-package fr.limbbylimb.server;
-
 import fr.limbbylimb.LimbByLimb;
 import fr.limbbylimb.limb.BodyPlan;
 import fr.limbbylimb.limb.Handicaps;
 import fr.limbbylimb.limb.Limb;
 import fr.limbbylimb.limb.LimbBodies;
 import fr.limbbylimb.limb.SpiderHandicaps;
-import net.minecraft.world.entity.monster.Spider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -24,6 +19,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+
+//? if >=1.21.11 {
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.monster.spider.Spider;
+//?} else {
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.Spider;
+//?}
 
 /**
  * What missing limbs change for a mob (server, where its AI runs; a player's are the client's,
@@ -43,7 +48,11 @@ import java.util.UUID;
  */
 public final class MobHandicaps {
 
-    private static final ResourceLocation MISSING_LIMBS = LimbByLimb.id("missing_limbs");
+    //? if >=1.21.11 {
+private static final Identifier MISSING_LIMBS = LimbByLimb.id("missing_limbs");
+//?} else {
+private static final ResourceLocation MISSING_LIMBS = LimbByLimb.id("missing_limbs");
+//?}
     //? if <1.20.5 {
     /*private static final UUID MISSING_LIMBS_UUID = UUID.nameUUIDFromBytes(MISSING_LIMBS.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     *///?}
